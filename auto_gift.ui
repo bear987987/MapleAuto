@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>659</width>
+    <height>300</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">#Form {
+    background-color: #6a6b66;
+}</string>
+  </property>
+  <widget class="QLineEdit" name="customer_name">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>30</y>
+     <width>151</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">/* 按鈕預設狀態 */
+QLineEdit {
+    background-color: #55aaff;
+    color: white;              /* 文字顏色：白色 */
+    border: 2px solid #4CAF50; /* 邊框顏色與粗細 */
+    border-radius: 8px;        /* 圓角大小 */
+    padding: 8px 16px;         /* 內邊距 (上下左右空間) */
+    font-size: 14px;           /* 字體大小 */
+    font-weight: bold;         /* 粗體字 */
+}</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="start_gift">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>90</y>
+     <width>151</width>
+     <height>81</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">/* 按鈕預設狀態 */
+QPushButton {
+    background-color: #55aaff;
+    color: white;              /* 文字顏色：白色 */
+    border: 2px solid #4CAF50; /* 邊框顏色與粗細 */
+    border-radius: 8px;        /* 圓角大小 */
+    padding: 8px 16px;         /* 內邊距 (上下左右空間) */
+    font-size: 14px;           /* 字體大小 */
+    font-weight: bold;         /* 粗體字 */
+}
+
+/* 滑鼠懸停在按鈕上時的狀態 (Hover) */
+QPushButton:hover {
+    background-color: #45a049; /* 稍微變深的綠色 */
+    border: 2px solid #45a049;
+}
+
+/* 按鈕被滑鼠按壓時的狀態 (Pressed) */
+QPushButton:pressed {
+    background-color: #3e8e41; /* 更深的綠色 */
+    border: 2px solid #3e8e41;
+}</string>
+   </property>
+   <property name="text">
+    <string>開始送禮</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="number">
+   <property name="geometry">
+    <rect>
+     <x>210</x>
+     <y>30</y>
+     <width>151</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">/* 按鈕預設狀態 */
+QLineEdit {
+    background-color: #55aaff;
+    color: white;              /* 文字顏色：白色 */
+    border: 2px solid #4CAF50; /* 邊框顏色與粗細 */
+    border-radius: 8px;        /* 圓角大小 */
+    padding: 8px 16px;         /* 內邊距 (上下左右空間) */
+    font-size: 14px;           /* 字體大小 */
+    font-weight: bold;         /* 粗體字 */
+}</string>
+   </property>
+  </widget>
+  <widget class="QComboBox" name="item_combo">
+   <property name="geometry">
+    <rect>
+     <x>420</x>
+     <y>110</y>
+     <width>201</width>
+     <height>51</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">/* 按鈕預設狀態 */
+QComboBox {
+    background-color: #55aaff;
+    color: white;              /* 文字顏色：白色 */
+    border: 2px solid #4CAF50; /* 邊框顏色與粗細 */
+    border-radius: 8px;        /* 圓角大小 */
+    padding: 8px 16px;         /* 內邊距 (上下左右空間) */
+    font-size: 14px;           /* 字體大小 */
+    font-weight: bold;         /* 粗體字 */
+}</string>
+   </property>
+   <item>
+    <property name="text">
+     <string>黃金蘋果</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>皇家美髮</string>
+    </property>
+   </item>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
