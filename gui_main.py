@@ -6,9 +6,8 @@ from PySide6.QtUiTools import QUiLoader
 from PySide6.QtCore import QThread, Signal, QObject
 
 # 引入你的自動化腳本
-import BuyMode
-import SellMode
-import MagicCart
+from scripts import BuyMode, SellMode, MagicCart
+from utils.paths import get_resource_path
 
 # ==========================================
 # 1. 建立背景執行緒 (Worker Thread)
@@ -46,6 +45,7 @@ class AppController(QObject):
     # 【新增】定義三個訊號，用來安全地將鍵盤指令傳回主執行緒
     sig_f1 = Signal()
     sig_f2 = Signal()
+    sig_f3 = Signal()
     sig_f12 = Signal()
 
     def __init__(self):
@@ -53,7 +53,7 @@ class AppController(QObject):
         
         # 載入你用 Qt Designer 做好的 UI 檔案
         loader = QUiLoader()
-        self.window = loader.load("gui.ui") 
+        self.window = loader.load(get_resource_path("gui.ui"))
         
         if not self.window:
             print("無法載入 UI 檔案，請檢查檔名或路徑！")
@@ -68,11 +68,13 @@ class AppController(QObject):
         # 當收到 sig_f1 訊號時，直接觸發 buy_button 的 click (點擊)
         self.sig_f1.connect(self.window.buy_button.click)
         self.sig_f2.connect(self.window.sell_button.click)
+        self.sig_f3.connect(self.window.pushButton.click)
         self.sig_f12.connect(self.emergency_stop)
 
         # 【修改】綁定全域快捷鍵：當按下按鍵時，只負責發送訊號 (emit)，這樣就不會發生執行緒衝突
         keyboard.add_hotkey('f1', lambda: self.sig_f1.emit())
         keyboard.add_hotkey('f2', lambda: self.sig_f2.emit())
+        keyboard.add_hotkey('f3', lambda: self.sig_f3.emit())
         keyboard.add_hotkey('f12', lambda: self.sig_f12.emit())
 
         self.worker_thread = None

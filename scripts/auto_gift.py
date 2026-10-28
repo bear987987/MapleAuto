@@ -3,8 +3,8 @@ import time
 import keyboard
 import os
 import pyperclip
-from click_util import find_and_click
-from find_window_util import focus_window
+from utils.click_util import find_and_click
+from utils.find_window_util import focus_window
 ITEM_IMAGES = {
     "黃金蘋果": "apple.png",
     "皇家美髮": "hair.png",
@@ -35,9 +35,9 @@ def main(customer_name="", number="", item_name=""):
             return
         if not find_and_click('gift_button.png', '送禮按鈕', confidence=0.85, timeout=6):
             return
-        if not find_and_click(['Zero.png'], '第二組密碼', confidence=0.85, clicks=5, timeout=3):
+        if not find_and_click(['assets/shared/Zero.png'], '第二組密碼', confidence=0.85, clicks=5, timeout=3):
             return
-        if not find_and_click('Confirm.png', '楓幣商城確認', confidence=0.9, timeout=3):
+        if not find_and_click('assets/shared/Confirm.png', '楓幣商城確認', confidence=0.9, timeout=3):
             return
         time.sleep(0.5)
         if customer_name:

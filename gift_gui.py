@@ -6,7 +6,8 @@ from PySide6.QtUiTools import QUiLoader
 from PySide6.QtCore import QThread, Signal, QObject
 
 # 引入你的自動化腳本
-import auto_gift
+from scripts import auto_gift
+from utils.paths import get_resource_path
 
 # ==========================================
 # 1. 建立背景執行緒 (Worker Thread)
@@ -45,7 +46,7 @@ class AppController(QObject):
         
         # 載入你用 Qt Designer 做好的 UI 檔案
         loader = QUiLoader()
-        self.window = loader.load("auto_gift.ui") 
+        self.window = loader.load(get_resource_path("auto_gift.ui"))
         
         if not self.window:
             print("無法載入 UI 檔案，請檢查檔名或路徑！")
